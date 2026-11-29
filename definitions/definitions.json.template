@@ -18,7 +18,7 @@
       "read": ".*"
     }
   ],
-    "exchanges": [
+  "exchanges": [
     {
       "name": "payments-events",
       "vhost": "/",
@@ -30,6 +30,15 @@
     },
     {
       "name": "orders-events",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "tickets-events",
       "vhost": "/",
       "type": "direct",
       "durable": true,
@@ -52,6 +61,13 @@
       "durable": true,
       "auto_delete": false,
       "arguments": {}
+    },
+    {
+      "name": "notifications.ticket-issued",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
     }
   ],
   "bindings": [
@@ -69,6 +85,14 @@
       "destination": "tickets.order-paid",
       "destination_type": "queue",
       "routing_key": "order.paid",
+      "arguments": {}
+    },
+    {
+      "source": "tickets-events",
+      "vhost": "/",
+      "destination": "notifications.ticket-issued",
+      "destination_type": "queue",
+      "routing_key": "tickets.issued",
       "arguments": {}
     }
   ]
