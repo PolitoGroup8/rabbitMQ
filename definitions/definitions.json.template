@@ -27,11 +27,43 @@
       "auto_delete": false,
       "internal": false,
       "arguments": {}
+    },
+    {
+      "name": "orders-events",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "tickets-events",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
     }
   ],
   "queues": [
     {
       "name": "sales.payments-events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "tickets.order-paid",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "notifications.ticket-issued",
       "vhost": "/",
       "durable": true,
       "auto_delete": false,
@@ -45,6 +77,22 @@
       "destination": "sales.payments-events",
       "destination_type": "queue",
       "routing_key": "#",
+      "arguments": {}
+    },
+    {
+      "source": "orders-events",
+      "vhost": "/",
+      "destination": "tickets.order-paid",
+      "destination_type": "queue",
+      "routing_key": "order.paid",
+      "arguments": {}
+    },
+    {
+      "source": "tickets-events",
+      "vhost": "/",
+      "destination": "notifications.ticket-issued",
+      "destination_type": "queue",
+      "routing_key": "tickets.issued",
       "arguments": {}
     }
   ]
